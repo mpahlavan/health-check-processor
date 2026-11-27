@@ -1,7 +1,7 @@
 -- DuckDB equivalent of the uptime interval processor
 --
 -- Reproduces the same output as:
---   uv run uptime --input data/scilifelab-data-centre-coding-test-input.csv
+--   uv run uptime --input data/sample-pings.csv
 --
 -- Run with:
 --   duckdb -c ".read scripts/equivalent.sql"
@@ -16,7 +16,7 @@ WITH raw AS (
         CAST(service_id   AS VARCHAR) AS service_id,
         status
     FROM read_csv_auto(
-        'data/scilifelab-data-centre-coding-test-input.csv',
+        'data/sample-pings.csv',
         header = true
     )
     WHERE status IN ('UP', 'DOWN', 'UNKNOWN')

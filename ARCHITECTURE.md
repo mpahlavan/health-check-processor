@@ -36,7 +36,7 @@ The natural parallelisation:
 3. Concatenate and sort the N output files — no cross-shard merge logic
    required.
 
-For SciLifeLab infrastructure running on **NAISS** (the Swedish national
+On an academic HPC cluster such as **NAISS** (the Swedish national
 academic HPC network), a Slurm array job is the natural fit:
 
 ```bash

@@ -22,7 +22,7 @@ jobs:
       - run: uv run pytest --cov=uptime --cov-report=term-missing
       - run: |
           uv run uptime \
-            --input data/scilifelab-data-centre-coding-test-input.csv \
+            --input data/sample-pings.csv \
             --output /tmp/out.csv \
             --report
           echo "Smoke test passed: $(wc -l < /tmp/out.csv) interval rows"

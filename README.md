@@ -1,8 +1,7 @@
 # Uptime Interval Processor
 
 Converts a CSV of raw monitoring pings into a clean CSV of per-service
-uptime intervals. Built as a submission for the SciLifeLab Data Centre
-Python Software Developer coding test.
+uptime intervals, with an optional per-service uptime and outage report.
 
 ---
 
@@ -42,7 +41,7 @@ Rules:
 uv sync
 
 # run on the provided input
-uv run uptime --input data/scilifelab-data-centre-coding-test-input.csv \
+uv run uptime --input data/sample-pings.csv \
               --output data/out.csv \
               --report
 
@@ -68,7 +67,7 @@ docker build -t uptime .
 
 # run
 docker run --rm -v $(pwd)/data:/data uptime \
-  --input /data/scilifelab-data-centre-coding-test-input.csv \
+  --input /data/sample-pings.csv \
   --output /data/out.csv
 ```
 
